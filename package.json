@@ -1,0 +1,42 @@
+{
+  "name": "workshop-chess-3d",
+  "productName": "Workshop Chess",
+  "version": "1.0.0",
+  "description": "A full 3D chess set with real chess rules, playable as a desktop app.",
+  "main": "main.js",
+  "author": "Workshop Chess",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.workshopchess.app",
+    "productName": "Workshop Chess",
+    "publish": null,
+    "files": [
+      "main.js",
+      "app/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
