@@ -9,10 +9,20 @@ function createWindow() {
     minHeight: 600,
     backgroundColor: '#ffffff',
     autoHideMenuBar: true,
+    fullscreen: true,
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true
+    }
+  });
+
+  win.on('before-input-event', (event, input) => {
+    if (input.type !== 'keyDown') return;
+    if (input.key === 'F11') {
+      win.setFullScreen(!win.isFullScreen());
+    } else if (input.key === 'Escape' && win.isFullScreen()) {
+      win.setFullScreen(false);
     }
   });
 
