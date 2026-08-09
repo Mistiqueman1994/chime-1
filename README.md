@@ -39,7 +39,7 @@ npm start           # run it directly
 npm run dist:win     # build installer + portable zip (Windows/Wine only)
 ```
 
-### Android (needs Node, JDK 17, Android SDK)
+### Android (needs Node, JDK 21, Android SDK)
 
 ```
 cd mobile
