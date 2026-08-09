@@ -1,0 +1,9 @@
+{
+  "appId": "com.reminder.app",
+  "appName": "Reminder",
+  "webDir": "../www",
+  "backgroundColor": "#FFFFFF",
+  "android": {
+    "allowMixedContent": false
+  }
+}

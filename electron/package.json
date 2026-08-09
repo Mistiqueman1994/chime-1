@@ -1,0 +1,46 @@
+{
+  "name": "reminder-desktop",
+  "productName": "Reminder",
+  "version": "1.0.0",
+  "description": "Voice reminders desktop app",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "prestart": "node build/copy-www.js",
+    "start": "electron .",
+    "predist:win": "node build/copy-www.js",
+    "dist:win": "electron-builder --win --x64",
+    "predist:win:portable": "node build/copy-www.js",
+    "dist:win:portable": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.reminder.app",
+    "productName": "Reminder",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "icon.png",
+      "www/**/*"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "zip", "arch": ["x64"] }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
